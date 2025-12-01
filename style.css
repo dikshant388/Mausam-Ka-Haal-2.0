@@ -1,0 +1,227 @@
+:root{
+  --bg1: linear-gradient(135deg,#0f172a 0%, #0b1220 60%);
+  --glass: rgba(255,255,255,0.06);
+  --accent: #7dd3fc;
+  --muted: rgba(255,255,255,0.75);
+  --card-radius: 16px;
+  --glass-2: rgba(255,255,255,0.035);
+  --shadow: 0 10px 30px rgba(2,6,23,0.6);
+  --maxw: 980px;
+  --glass-border: rgba(255,255,255,0.06);
+  color-scheme: dark;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: "Inter",system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;
+  background: radial-gradient(1200px 400px at 10% 10%, rgba(125,211,252,0.07), transparent),
+              radial-gradient(800px 300px at 90% 90%, rgba(99,102,241,0.05), transparent),
+              var(--bg1);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:40px 20px;
+  min-height:100vh;
+}
+
+/* App container */
+.app{
+  width:100%;
+  max-width:var(--maxw);
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:1fr;
+  gap:20px;
+}
+
+/* header */
+.app-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.brand{display:flex;gap:12px;align-items:center}
+.brand h1{font-size:20px;margin:0;letter-spacing:0.6px}
+.logo{width:36px;height:36px;color:var(--accent);filter:drop-shadow(0 6px 18px rgba(0,0,0,0.6))}
+
+.controls button{
+  background:transparent;border:0;color:var(--muted);font-size:18px;padding:6px 8px;border-radius:10px;cursor:pointer;
+}
+.controls button:hover{transform:translateY(-2px)}
+
+/* Glass panels */
+.glass{
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+  border: 1px solid var(--glass-border);
+  border-radius:var(--card-radius);
+  padding:18px;
+  box-shadow:var(--shadow);
+  backdrop-filter: blur(8px) saturate(120%);
+}
+
+/* Search area */
+.search-area{
+  display:flex;
+  align-items:stretch;
+  gap:18px;
+  padding:22px;
+}
+.search-left{flex:1}
+.search-left h2{margin:0 0 6px 0;font-weight:700}
+.muted{color:var(--muted);opacity:0.9}
+.small{font-size:12px}
+.search-row{display:flex;gap:10px;margin-top:12px;}
+input[type="text"]{
+  flex:1;padding:12px 14px;border-radius:12px;border:0;background:var(--glass-2);color:#fff;outline:none;font-size:15px;
+}
+.btn{
+  padding:10px 14px;border-radius:12px;border:0;background:linear-gradient(90deg,var(--accent),#60a5fa);color:#003044;font-weight:600;cursor:pointer;
+  transition:transform .15s ease;
+}
+.btn:hover{transform:translateY(-3px)}
+.btn.alt{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+/* error */
+.error{margin-top:10px;color:#ffb4a2;font-weight:600;}
+
+/* Current card */
+.current-card{
+  min-width:320px;
+  max-width:420px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  align-self:center;
+}
+.current-top{display:flex;align-items:center;justify-content:space-between}
+.current-top .left h3{margin:0;font-size:20px}
+.current-top .right{display:flex;align-items:center;gap:12px}
+.current-top img{width:72px;height:72px}
+.temp{font-size:34px;font-weight:800}
+.current-bottom .meta{display:flex;gap:18px;font-size:14px;margin-top:8px}
+
+/* Forecast area */
+.forecast-area{padding:18px}
+.forecast-list{
+  display:flex;
+  gap:12px;
+  margin-top:12px;
+  overflow:auto;
+  padding-bottom:6px;
+}
+.forecast-item{
+  flex:0 0 110px;
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius:12px;padding:10px;text-align:center;border:1px solid rgba(255,255,255,0.03)
+}
+.forecast-item .day{font-weight:700;margin-bottom:6px}
+.forecast-item img{width:48px;height:48px}
+.forecast-item .t{font-size:15px;margin-top:6px}
+
+/* footer */
+.foot{display:flex;justify-content:center;padding:6px 0;font-size:13px;opacity:0.9}
+
+/* helpers */
+.hidden{display:none}
+
+/* responsive */
+@media (max-width:880px){
+  .search-area{flex-direction:column}
+  .current-card{max-width:100%}
+  .forecast-list{justify-content:flex-start}
+}
+
+/* Light theme (toggle) */
+.light{
+  --bg1: linear-gradient(135deg,#f8fafc 0%, #eef2ff 60%);
+  --glass: rgba(0,0,0,0.03);
+  --accent: #0ea5a9;
+  --muted: rgba(0,0,0,0.7);
+  color-scheme: light;
+}
+.light .brand h1{color:#0f172a}
+.light .logo{color:var(--accent)}
+.light body{color:#0f172a}
+
+/* ---------------- AUTH PAGE ---------------- */
+.auth-body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: linear-gradient(135deg, #0f172a, #1e3a8a);
+  padding: 20px;
+}
+
+.auth-container {
+  width: 100%;
+  max-width: 380px;
+  padding: 30px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+  text-align: center;
+}
+
+.brand-title {
+  font-size: 28px;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 20px;
+}
+
+.form-toggle {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.form-toggle button {
+  background: transparent;
+  padding: 8px 15px;
+  border: 1px solid rgba(255,255,255,0.3);
+  color: #ddd;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.form-toggle button.active {
+  background: #38bdf8;
+  border-color: #38bdf8;
+  color: #000;
+}
+
+.form {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form input {
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.15);
+  color: white;
+}
+
+.btn.full {
+  width: 100%;
+}
+
+.btn.alt {
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+}
+
+.small {
+  font-size: 12px;
+}

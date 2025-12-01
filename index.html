@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mausam Ka Haal 2.0</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- ================ LOGIN + SIGNUP PAGE ================ -->
+<div id="authPage" class="auth-body">
+  <div class="auth-container glass">
+
+    <h1 class="brand-title">🌤️ Mausam Ka Haal 2.0</h1>
+
+    <div class="form-toggle">
+      <button id="loginToggle" class="active">Login</button>
+      <button id="signupToggle">Sign Up</button>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <form id="loginForm" class="form">
+      <input type="text" id="loginEmail" placeholder="Email" required />
+      <input type="password" id="loginPassword" placeholder="Password" required />
+      <button type="submit" class="btn full">Login</button>
+      <p id="loginMsg" class="muted small"></p>
+    </form>
+
+    <!-- SIGNUP FORM -->
+    <form id="signupForm" class="form hidden">
+      <input type="text" id="signupEmail" placeholder="Email" required />
+      <input type="password" id="signupPassword" placeholder="Create password" required />
+      <button type="submit" class="btn full alt">Create Account</button>
+      <p id="signupMsg" class="muted small"></p>
+    </form>
+
+  </div>
+</div>
+
+<!-- ================= WEATHER DASHBOARD PAGE ================= -->
+<main id="weatherPage" class="app hidden">
+
+  <header class="app-header">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 24 24">
+        <path d="M12 2a7 7 0 0 0-7 7c0 3.866 3.134 7 7 7s7-3.134 7-7A7 7 0 0 0 12 2z" fill="currentColor" />
+      </svg>
+      <h1>Mausam Ka Haal 2.0</h1>
+    </div>
+
+    <div class="controls">
+      <button id="unitToggle">°C / °F</button>
+      <button id="themeToggle">🌗</button>
+      <button id="logoutBtn" class="btn alt small">Logout</button>
+    </div>
+  </header>
+
+  <section class="search-area glass">
+    <div class="search-left">
+      <h2>Check the weather</h2>
+      <p class="muted">Type a city name or use your current location.</p>
+
+      <div class="search-row">
+        <input id="cityInput" type="text" placeholder="e.g., Delhi, London, Mumbai" autocomplete="off" />
+        <div id="suggestions" class="suggestions"></div>
+        <button id="searchBtn" class="btn">Search</button>
+        <button id="locBtn" class="btn alt">📍</button>
+      </div>
+
+      <div id="error" class="error"></div>
+    </div>
+
+    <div id="loader" class="loader hidden">Loading...</div>
+
+    <div id="currentCard" class="current-card hidden">
+      <div class="current-top">
+        <div class="left">
+          <h3 id="cityName">City</h3>
+          <div id="localTime" class="muted small">—</div>
+        </div>
+        <div class="right">
+          <img id="weatherIcon" src="" alt="" />
+          <div class="temp" id="temp">--°</div>
+        </div>
+      </div>
+
+      <div class="current-bottom">
+        <div id="description" class="muted">Description</div>
+        <div class="meta">
+          <div>Feels: <span id="feels">--°</span></div>
+          <div>Humidity: <span id="humidity">--%</span></div>
+          <div>Wind: <span id="wind">-- m/s</span></div>
+          <div>Pressure: <span id="pressure">-- hPa</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="forecastSection" class="forecast-area glass hidden">
+    <h3>5-day forecast</h3>
+    <div id="forecastList" class="forecast-list"></div>
+  </section>
+
+  <footer class="foot muted">
+    Built with ♥ • Data from OpenWeatherMap • <span id="updatedAt">—</span>
+  </footer>
+
+</main>
+
+<script src="script.js" defer></script>
+
+<!-- ============ LOGIN / SIGNUP LOGIC =============== -->
+<script>
+// Switch Pages
+const authPage = document.getElementById("authPage");
+const weatherPage = document.getElementById("weatherPage");
+
+// Show correct page
+if (localStorage.getItem("loggedUser")) {
+  authPage.classList.add("hidden");
+  weatherPage.classList.remove("hidden");
+}
+
+// Toggle Buttons
+document.getElementById("loginToggle").onclick = () => {
+  loginForm.classList.remove("hidden");
+  signupForm.classList.add("hidden");
+  loginToggle.classList.add("active");
+  signupToggle.classList.remove("active");
+};
+
+document.getElementById("signupToggle").onclick = () => {
+  signupForm.classList.remove("hidden");
+  loginForm.classList.add("hidden");
+  signupToggle.classList.add("active");
+  loginToggle.classList.remove("active");
+};
+
+// Signup
+signupForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const email = signupEmail.value;
+  const pass = signupPassword.value;
+
+  if (localStorage.getItem(email)) {
+    signupMsg.textContent = "⚠ User already exists!";
+  } else {
+    localStorage.setItem(email, pass);
+    signupMsg.textContent = "✅ Account Created! Please Login.";
+  }
+});
+
+// Login
+loginForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const email = loginEmail.value;
+  const pass = loginPassword.value;
+
+  if (localStorage.getItem(email) === pass) {
+    localStorage.setItem("loggedUser", email);
+    location.reload();
+  } else {
+    loginMsg.textContent = "❌ Incorrect Email or Password!";
+  }
+});
+
+// Logout
+document.getElementById("logoutBtn").onclick = () => {
+  localStorage.removeItem("loggedUser");
+  location.reload();
+};
+</script>
+
+</body>
+</html>
